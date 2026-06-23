@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello, world</title>
+    <meta
+      name="description"
+      content="A minimal Hello World, styled in the OpenAI design paradigm. Deployed on Railway by Ninja."
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #0d0d0d;
+        --muted: #6e6e80;
+        --line: #ececf1;
+        --accent: #10a37f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Söhne", "Helvetica Neue", Helvetica, Arial,
+          ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        line-height: 1.5;
+      }
+      /* Top bar */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+        border-bottom: 1px solid transparent;
+        backdrop-filter: saturate(180%) blur(6px);
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-size: 15px;
+      }
+      .wordmark svg {
+        display: block;
+      }
+      nav a {
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 14px;
+        opacity: 0.7;
+        transition: opacity 0.2s ease;
+      }
+      nav a:hover {
+        opacity: 1;
+      }
+      /* Hero */
+      main {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 24px 80px;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 22px;
+        opacity: 0;
+        animation: rise 0.7s ease forwards;
+      }
+      h1 {
+        font-size: clamp(44px, 9vw, 88px);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        margin: 0;
+        max-width: 14ch;
+        opacity: 0;
+        animation: rise 0.7s ease 0.08s forwards;
+      }
+      p.lede {
+        margin: 26px 0 0;
+        font-size: clamp(17px, 2.2vw, 20px);
+        color: var(--muted);
+        max-width: 52ch;
+        opacity: 0;
+        animation: rise 0.7s ease 0.16s forwards;
+      }
+      .actions {
+        margin-top: 40px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        opacity: 0;
+        animation: rise 0.7s ease 0.24s forwards;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 13px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-primary {
+        background: var(--fg);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #2b2b2b;
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--fg);
+        border: 1px solid var(--line);
+      }
+      .btn-secondary:hover {
+        border-color: #d0d0db;
+      }
+      /* Footer */
+      footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        padding: 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer .dot {
+        color: var(--accent);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wordmark">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M22.28 9.82a5.99 5.99 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.5-2.9A6 6 0 0 0 4.98 4.18a5.99 5.99 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.99 5.99 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.99 5.99 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.2 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.08Zm-9.02 12.6a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.78.78 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5ZM3.6 18.06a4.47 4.47 0 0 1-.54-3.01l.14.08 4.78 2.76a.78.78 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.7a4.5 4.5 0 0 1-6.14-1.65ZM2.34 7.9a4.48 4.48 0 0 1 2.34-1.97V11.6a.78.78 0 0 0 .39.68l5.81 3.35-2.02 1.17a.07.07 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9Zm16.6 3.86-5.84-3.4 2.02-1.16a.07.07 0 0 1 .07 0l4.83 2.78a4.5 4.5 0 0 1-.68 8.12v-5.66a.78.78 0 0 0-.4-.68Zm2.01-3.03-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.42 9.23V6.9a.07.07 0 0 1 .03-.07l4.83-2.78a4.5 4.5 0 0 1 6.68 4.66ZM8.32 12.87 6.3 11.7a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.72 5.46a.78.78 0 0 0-.4.68v6.73Zm1.1-2.36L12 9.05l2.6 1.5v3l-2.6 1.5-2.6-1.5v-3Z"
+          />
+        </svg>
+        <span>Hello</span>
+      </div>
+      <nav>
+        <a href="/healthz">status</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">Deployed on Railway</p>
+      <h1>Hello, world.</h1>
+      <p class="lede">
+        A minimal starting point — clean type, generous space, nothing in the
+        way. Built and shipped by Ninja as a Railway integration test.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://railway.com" target="_blank" rel="noopener">
+          View on Railway
+        </a>
+        <a class="btn btn-secondary" href="/healthz">Health check</a>
+      </div>
+    </main>
+
+    <footer>
+      <span class="dot">●</span> Live and healthy — shipped by Ninja 🥷
+    </footer>
+  </body>
+</html>

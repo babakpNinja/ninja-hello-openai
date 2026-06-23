@@ -1,0 +1,13 @@
+{
+  "name": "ninja-hello-openai",
+  "version": "1.0.0",
+  "description": "A minimal Hello World app styled in OpenAI's design paradigm, deployed on Railway by Ninja.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
